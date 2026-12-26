@@ -1,0 +1,283 @@
+/*
+ * KLEOS & BLAZER — GIFT CASE
+ * Upload this file to the root of LTA-Stylesheet.
+ * Put the four Imgur image URLs in the forum snippet, not in this file.
+ * Everything runs with HTML and CSS. No JavaScript file is needed.
+ */
+
+
+/* 1. PLACEMENT SETTINGS
+ * These are the main values you may want to change later.
+ */
+.kg-gift {
+    --closed-case-width: 220px;
+    --open-case-width: 680px;
+
+    --badge-width: 27%;         /* Was 30%: both badges are now 10% smaller. */
+    --badge-y: 67%;             /* Height of both badges inside the open case. */
+    --badge-edge-gap: 9%;       /* Equal clear space beside the visible badge edges. */
+    --badge-tilt: 8deg;         /* Left badge leans left; right badge leans right. */
+
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: middle;
+    line-height: normal;
+}
+
+.kg-gift *,
+.kg-gift *::before,
+.kg-gift *::after {
+    box-sizing: border-box;
+}
+
+
+/* 2. THE CLOSED CASE IN YOUR POST */
+.kg-open-button {
+    display: inline-block;
+    width: var(--closed-case-width);
+    max-width: 100%;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* 3. HIDDEN CONTROLS
+ * The four radio buttons choose: closed, open case, Kleos, or Blazer.
+ * Labels act as the clickable buttons. Leave these rules alone.
+ */
+.kg-state {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+
+/* 4. POPUP BACKGROUND AND VIEWS */
+.kg-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(17, 17, 21, 0.9);
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.kg-state--case:checked ~ .kg-popup,
+.kg-state--kleos:checked ~ .kg-popup,
+.kg-state--blazer:checked ~ .kg-popup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.kg-backdrop {
+    position: absolute;
+    inset: 0;
+    display: none;
+    cursor: pointer;
+}
+
+/* From the case, clicking outside closes it. From a badge, it returns to the case. */
+.kg-state--case:checked ~ .kg-popup .kg-backdrop--close,
+.kg-state--kleos:checked ~ .kg-popup .kg-backdrop--return,
+.kg-state--blazer:checked ~ .kg-popup .kg-backdrop--return {
+    display: block;
+}
+
+.kg-view {
+    position: relative;
+    z-index: 1;
+    display: none;
+    max-width: 100%;
+}
+
+.kg-state--case:checked ~ .kg-popup .kg-view--case {
+    display: block;
+}
+
+.kg-state--kleos:checked ~ .kg-popup .kg-view--kleos,
+.kg-state--blazer:checked ~ .kg-popup .kg-view--blazer {
+    display: flex;
+}
+
+
+/* 5. OPEN CASE SIZE
+ * Fits the screen without cutting off the case on a phone.
+ */
+.kg-view--case {
+    width: min(var(--open-case-width), calc(100vw - 32px), calc((100vh - 32px) * 835 / 897));
+    width: min(var(--open-case-width), calc(100vw - 32px), calc((100dvh - 32px) * 835 / 897));
+}
+
+.kg-case {
+    position: relative;
+    display: block;
+    aspect-ratio: 835 / 897;
+}
+
+.kg-case > .kg-image--open {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* 6. BADGE PLACEMENT — MATCH THE OUTER GAPS, NOT THE CENTERS
+ * These tray edges were measured from OpenCase.png at the badges' height.
+ * The small corrections account for the actual tilted outlines of the PNGs.
+ * They are calibrated for these assets at 8 degrees; do not edit them casually.
+ */
+.kg-gift {
+    --tray-left: 8.62275449%;
+    --tray-right: 8.26347305%;
+    --kleos-edge-fix: calc(var(--badge-width) * 0.001047445856);
+    --blazer-edge-fix: calc(var(--badge-width) * -0.027392034794);
+}
+
+.kg-badge {
+    position: absolute;
+    top: var(--badge-y);
+    width: var(--badge-width);
+    transform: translateY(-50%);
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.kg-badge--kleos {
+    left: calc(var(--tray-left) + var(--badge-edge-gap) + var(--kleos-edge-fix));
+    --rest-angle: calc(0deg - var(--badge-tilt));
+}
+
+.kg-badge--blazer {
+    right: calc(var(--tray-right) + var(--badge-edge-gap) + var(--blazer-edge-fix));
+    --rest-angle: var(--badge-tilt);
+}
+
+.kg-badge > .kg-image {
+    width: 100%;
+    transform: rotate(var(--rest-angle));
+    transition: transform 0.2s;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+
+/* 7. HOVER — A SMALL GROW AND WIGGLE, KEEPING THE OUTWARD TILT */
+@media (hover: hover) and (pointer: fine) {
+    .kg-badge:hover > .kg-image {
+        transform: rotate(var(--rest-angle)) scale(1.1);
+        animation: kg-wiggle 0.5s ease-out;
+    }
+}
+
+@keyframes kg-wiggle {
+    0%   { transform: rotate(var(--rest-angle)) scale(1); }
+    35%  { transform: rotate(calc(var(--rest-angle) - 5deg)) scale(1.1); }
+    65%  { transform: rotate(calc(var(--rest-angle) + 4deg)) scale(1.1); }
+    100% { transform: rotate(var(--rest-angle)) scale(1.1); }
+}
+
+
+/* 8. ENLARGED BADGE AND QUOTE */
+.kg-view--detail {
+    width: min(440px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 8px;
+}
+
+.kg-large-badge {
+    display: block;
+    width: min(330px, 70vw, calc((100vh - 170px) * 1.1));
+    width: min(330px, 70vw, calc((100dvh - 170px) * 1.1));
+    max-width: 100%;
+    flex-shrink: 0;
+    cursor: zoom-out;
+}
+
+.kg-large-badge > .kg-image {
+    width: 100%;
+}
+
+.kg-quote {
+    display: block;
+    margin: 0 !important;
+    max-width: 360px;
+    color: #f5efea;
+    font: italic 22px / 1.6 Georgia, serif;
+    text-align: center;
+}
+
+
+/* 9. IMAGE FRAMING
+ * Your PNGs contain transparent padding. These rules hide that padding on screen.
+ * They do not alter the actual artwork. Keep them if you use the same PNG exports.
+ */
+.kg-image {
+    display: block;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.kg-image--closed {
+    aspect-ratio: 842 / 704;
+    background-image: var(--closed-image);
+    background-size: 154.39429929% 184.65909091%;
+    background-position: 50% 67.44966443%;
+}
+
+.kg-image--open {
+    aspect-ratio: 835 / 897;
+    background-image: var(--open-image);
+    background-size: 155.68862275% 144.92753623%;
+    background-position: 49.67741935% 50.86848635%;
+}
+
+.kg-image--kleos {
+    aspect-ratio: 740 / 621;
+    background-image: var(--kleos-image);
+    background-size: 175.67567568% 209.33977456%;
+    background-position: 50% 49.77908689%;
+}
+
+.kg-image--blazer {
+    aspect-ratio: 737 / 669;
+    background-image: var(--blazer-image);
+    background-size: 176.39077341% 194.31988042%;
+    background-position: 54.88454707% 46.11727417%;
+}
+
+
+/* 10. KEYBOARD FOCUS AND REDUCED MOTION */
+.kg-gift:has(.kg-state--case:focus-visible) .kg-open-button,
+.kg-gift:has(.kg-state--case:focus-visible) .kg-large-badge,
+.kg-gift:has(.kg-state--kleos:focus-visible) .kg-badge--kleos,
+.kg-gift:has(.kg-state--blazer:focus-visible) .kg-badge--blazer {
+    outline: 2px solid #d9bb87;
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kg-gift * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
