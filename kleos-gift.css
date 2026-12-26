@@ -175,7 +175,9 @@
 }
 
 .kg-badge,
-.kg-large-badge {
+.kg-large-badge,
+.kg-popup .kg-large-badge,
+.kg-popup .kg-large-badge * {
     cursor: pointer;
 }
 
