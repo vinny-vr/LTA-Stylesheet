@@ -1,14 +1,9 @@
 /*
  * KLEOS & BLAZER — GIFT CASE
- * Upload this file to the root of LTA-Stylesheet.
- * Put the four Imgur image URLs in the forum snippet, not in this file.
- * Everything runs with HTML and CSS. No JavaScript file is needed.
  */
 
 
-/* 1. PLACEMENT SETTINGS
- * These are the main values you may want to change later.
- */
+/* 1. PLACEMENT SETTINGS */
 .kg-gift {
     --closed-case-width: 220px;
     --open-case-width: 680px;
@@ -31,7 +26,7 @@
 }
 
 
-/* 2. THE CLOSED CASE IN YOUR POST */
+/* 2. CLOSED CASE IN POST */
 .kg-open-button {
     display: inline-block;
     width: var(--closed-case-width);
@@ -42,10 +37,7 @@
 }
 
 
-/* 3. HIDDEN CONTROLS
- * The four radio buttons choose: closed, open case, Kleos, or Blazer.
- * Labels act as the clickable buttons. Leave these rules alone.
- */
+/* 3. CONTROLS */
 .kg-state {
     position: absolute !important;
     width: 1px !important;
@@ -114,9 +106,7 @@
 }
 
 
-/* 5. OPEN CASE SIZE
- * Fits the screen without cutting off the case on a phone.
- */
+/* 5. OPEN CASE SIZE */
 .kg-view--case {
     width: min(var(--open-case-width), calc(100vw - 32px), calc((100vh - 32px) * 835 / 897));
     width: min(var(--open-case-width), calc(100vw - 32px), calc((100dvh - 32px) * 835 / 897));
@@ -136,11 +126,7 @@
 }
 
 
-/* 6. BADGE PLACEMENT — MATCH THE OUTER GAPS, NOT THE CENTERS
- * These tray edges were measured from OpenCase.png at the badges' height.
- * The small corrections account for the actual tilted outlines of the PNGs.
- * They are calibrated for these assets at 8 degrees; do not edit them casually.
- */
+/* 6. BADGE PLACEMENT */
 .kg-gift {
     --tray-left: 8.62275449%;
     --tray-right: 8.26347305%;
@@ -174,7 +160,7 @@
     filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
 }
 
-/* 7. HOVER — A SMALL GROW AND WIGGLE, KEEPING THE OUTWARD TILT */
+/* 7. HOVER WIGGLE */
 @media (hover: hover) and (pointer: fine) {
     .kg-badge:hover > .kg-image {
         transform: rotate(var(--rest-angle)) scale(1.1);
@@ -225,10 +211,7 @@
 }
 
 
-/* 9. IMAGE FRAMING
- * Your PNGs contain transparent padding. These rules hide that padding on screen.
- * They do not alter the actual artwork. Keep them if you use the same PNG exports.
- */
+/* 9. IMAGE FRAMING */
 .kg-image {
     display: block;
     background-repeat: no-repeat;
