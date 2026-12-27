@@ -210,6 +210,13 @@
     text-align: center;
 }
 
+.kg-inscription {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-style: normal;
+    opacity: 0.8;
+}
 
 /* 9. IMAGE FRAMING */
 .kg-image {
