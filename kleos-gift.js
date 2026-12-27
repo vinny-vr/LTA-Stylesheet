@@ -1,10 +1,7 @@
 /*
- * kleos-gift.js — REMEMBER THE TEXT REVEAL
- * Upload this file beside kleos-gift.css in LTA-Stylesheet.
- *
- * Opening a case saves one small "1" flag in this browser's localStorage.
- * No names, accounts, story text, image data, or timestamps are saved.
- * This script sends no requests and does not change the case's appearance.
+ * kleos-gift.js
+ * Saves one small flag in browser's localStorage.
+ * No names, accounts, text, image data, or timestamps are saved. This script sends no requests.
  */
 
 (function () {
