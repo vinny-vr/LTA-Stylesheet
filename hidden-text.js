@@ -1,8 +1,7 @@
 /*
  * hidden-text.js
  * Click a marked button, image, link, or label to reveal matching text.
- * The reveal is remembered in this browser with one small "1" flag.
- * No personal information or post content is stored or sent.
+ * The reveal is remembered in this browser with a flag. No personal information or post content is stored or sent.
  *
  * Trigger: data-reveal="post-01"
  * Text:    data-hidden-text="post-01" hidden style="display: none;"
